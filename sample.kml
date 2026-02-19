@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Sample KML file for KML Average Speed Calculator.
+  Simulates a vehicle journey in central London.
+  Uses the gx:Track format (Google Earth extended).
+-->
+<kml xmlns="http://www.opengis.net/kml/2.2"
+     xmlns:gx="http://www.google.com/kml/ext/2.2">
+  <Document>
+    <name>Sample London Journey</name>
+    <description>Simulated vehicle track for testing the KML speed calculator.</description>
+    <Placemark>
+      <name>Vehicle Track</name>
+      <gx:Track>
+        <!-- Timestamps in UTC (ISO 8601) -->
+        <when>2024-03-15T09:00:00Z</when>
+        <when>2024-03-15T09:00:10Z</when>
+        <when>2024-03-15T09:00:20Z</when>
+        <when>2024-03-15T09:00:30Z</when>
+        <when>2024-03-15T09:00:40Z</when>
+        <when>2024-03-15T09:00:50Z</when>
+        <when>2024-03-15T09:01:00Z</when>
+        <when>2024-03-15T09:01:10Z</when>
+        <when>2024-03-15T09:01:20Z</when>
+        <when>2024-03-15T09:01:30Z</when>
+        <when>2024-03-15T09:01:40Z</when>
+        <when>2024-03-15T09:01:50Z</when>
+        <when>2024-03-15T09:02:00Z</when>
+        <when>2024-03-15T09:02:10Z</when>
+        <when>2024-03-15T09:02:20Z</when>
+        <when>2024-03-15T09:02:30Z</when>
+        <when>2024-03-15T09:02:40Z</when>
+        <when>2024-03-15T09:02:50Z</when>
+        <when>2024-03-15T09:03:00Z</when>
+        <when>2024-03-15T09:03:10Z</when>
+        <when>2024-03-15T09:03:20Z</when>
+        <when>2024-03-15T09:03:30Z</when>
+        <!-- Coordinates: lon lat alt (WGS-84) -->
+        <!-- Starting near Trafalgar Square and heading north-east -->
+        <gx:coord>-0.127600 51.507400 10.0</gx:coord>
+        <gx:coord>-0.127200 51.507700 10.1</gx:coord>
+        <gx:coord>-0.126800 51.508000 10.2</gx:coord>
+        <gx:coord>-0.126400 51.508300 10.3</gx:coord>
+        <gx:coord>-0.126000 51.508600 10.4</gx:coord>
+        <gx:coord>-0.125600 51.508900 10.5</gx:coord>
+        <gx:coord>-0.125200 51.509200 10.6</gx:coord>
+        <gx:coord>-0.124800 51.509500 10.7</gx:coord>
+        <gx:coord>-0.124400 51.509800 10.8</gx:coord>
+        <gx:coord>-0.124000 51.510100 10.9</gx:coord>
+        <!-- Slowing down -->
+        <gx:coord>-0.123800 51.510250 11.0</gx:coord>
+        <gx:coord>-0.123600 51.510400 11.0</gx:coord>
+        <gx:coord>-0.123500 51.510480 11.0</gx:coord>
+        <!-- Stationary for 20 seconds -->
+        <gx:coord>-0.123500 51.510480 11.0</gx:coord>
+        <gx:coord>-0.123500 51.510480 11.0</gx:coord>
+        <!-- Accelerating again -->
+        <gx:coord>-0.123200 51.510700 11.1</gx:coord>
+        <gx:coord>-0.122800 51.511000 11.2</gx:coord>
+        <gx:coord>-0.122400 51.511300 11.3</gx:coord>
+        <gx:coord>-0.122000 51.511600 11.4</gx:coord>
+        <gx:coord>-0.121600 51.511900 11.5</gx:coord>
+        <gx:coord>-0.121200 51.512200 11.6</gx:coord>
+        <gx:coord>-0.120800 51.512500 11.7</gx:coord>
+      </gx:Track>
+    </Placemark>
+  </Document>
+</kml>
