@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Voxel Craft</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./js/vendor/three.module.min.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="crosshair"></div>
+
+    <div id="hotbar"></div>
+
+    <div id="overlay">
+      <div class="panel">
+        <h1>Voxel Craft</h1>
+        <p>Click to play</p>
+        <ul>
+          <li><strong>WASD</strong> &mdash; move</li>
+          <li><strong>Mouse</strong> &mdash; look around</li>
+          <li><strong>Space</strong> &mdash; jump</li>
+          <li><strong>Left click</strong> &mdash; break block</li>
+          <li><strong>Right click</strong> &mdash; place block</li>
+          <li><strong>1&ndash;6</strong> &mdash; select block type</li>
+          <li><strong>Esc</strong> &mdash; release mouse</li>
+        </ul>
+      </div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>

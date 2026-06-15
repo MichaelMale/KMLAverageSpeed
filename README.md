@@ -1,93 +1,50 @@
-# KML Average Speed Calculator
+# Voxel Craft
 
-A Python 3.9 command-line tool for digital forensic practitioners and law enforcement to analyse GPS tracks from KML files.
+A small Minecraft-inspired voxel world that runs entirely in the browser, built with [Three.js](https://threejs.org/).
 
 ## Features
 
-- Parses KML files containing GPS coordinates and timestamps
-  - Supports `gx:Track` (Google Earth extended format)
-  - Supports `Placemark` + `TimeStamp` + `Point` format
-- Calculates speed between each consecutive coordinate pair using the Haversine formula on WGS-84
-- Aggregates average speed over configurable time windows (default: **30 seconds**)
-- Generates a professional PDF report suitable for law enforcement and forensic use
+- Procedurally generated terrain using seeded 2D simplex noise (rolling hills, beaches, and scattered trees)
+- First-person movement with gravity, jumping, and collision against the voxel grid
+- Block breaking and placing via raycasting, with a highlighted target block
+- A hotbar with six block types (grass, dirt, stone, sand, wood, leaves) selectable with the number keys
 
-## Requirements
+## Running it
 
-- Python 3.9+
-- reportlab
-
-## Installation
+This is a static site with no build step, but it must be served over HTTP (not opened directly as a `file://` URL) so the ES module imports work. From the project root:
 
 ```bash
-pip install -r requirements.txt
+python3 -m http.server 8000
 ```
 
-## Usage
+Then open <http://localhost:8000> in your browser.
 
-```bash
-python kml_speed_calculator.py <input.kml> <output.pdf> [--interval SECONDS]
-```
+## Controls
 
-### Arguments
+| Input | Action |
+|-------|--------|
+| Click the screen | Lock the mouse and start playing |
+| `W` `A` `S` `D` / arrow keys | Move |
+| Mouse | Look around |
+| `Space` | Jump |
+| Left click | Break the targeted block |
+| Right click | Place the selected block |
+| `1`–`6` | Select a block type from the hotbar |
+| `Esc` | Release the mouse |
 
-| Argument | Description |
-|----------|-------------|
-| `kml_file` | Path to the input KML file |
-| `output_pdf` | Path for the output PDF report |
-| `--interval SECONDS` | Window size for interval speed aggregation (default: 30) |
-
-### Examples
-
-```bash
-# Default 30-second intervals
-python kml_speed_calculator.py sample.kml report.pdf
-
-# 60-second intervals
-python kml_speed_calculator.py journey.kml report.pdf --interval 60
-```
-
-## Supported KML Formats
-
-**1. Google Earth `gx:Track`**
-
-```xml
-<gx:Track xmlns:gx="http://www.google.com/kml/ext/2.2">
-  <when>2024-01-15T10:00:00Z</when>
-  <when>2024-01-15T10:00:30Z</when>
-  <gx:coord>-0.1276 51.5074 10.0</gx:coord>
-  <gx:coord>-0.1280 51.5080 11.0</gx:coord>
-</gx:Track>
-```
-
-**2. `Placemark` with `TimeStamp`**
-
-```xml
-<Placemark>
-  <TimeStamp><when>2024-01-15T10:00:00Z</when></TimeStamp>
-  <Point><coordinates>-0.1276,51.5074,10</coordinates></Point>
-</Placemark>
-```
-
-## PDF Report Contents
-
-The generated report includes:
-
-1. **File & Journey Summary** — source file, total points, start/end time, total distance, overall average speed, max/min speeds
-2. **Interval Speed Analysis** — average speed table for each N-second window
-3. **Segment-by-Segment Detail** — speed between every consecutive GPS point pair
-
-## Running Tests
-
-```bash
-python -m pytest tests/ -v
-```
-
-## Speed Calculation Method
-
-Distance is calculated using the **Haversine formula** on the WGS-84 ellipsoid (Earth radius 6,371,000 m). Speed is derived as:
+## Project structure
 
 ```
-speed (km/h) = (distance_metres / duration_seconds) × 3.6
+index.html       Page shell, UI overlay, and Three.js import map
+style.css        UI styling (crosshair, hotbar, instructions overlay)
+js/main.js       Scene setup, input handling, and the render loop
+js/world.js      Chunked voxel world, terrain generation, and mesh building
+js/player.js     Player movement, gravity, and collision
+js/raycast.js    Voxel ray traversal for block targeting
+js/noise.js      Seeded 2D simplex noise
+js/blocks.js     Block type definitions, colors, and face shading
 ```
 
-For interval windows, the average speed is calculated as total distance over actual elapsed time within the window (not a mean of segment speeds), giving a true time-weighted average.
+## Legacy project
+
+This repository previously contained a KML average-speed calculator. That tool has moved to [`kml-speed-calculator/`](kml-speed-calculator/) and is unchanged.
